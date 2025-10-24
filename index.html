@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hello LIFF</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>body{font-family:system-ui;padding:16px}</style>
+</head>
+<body>
+  <h1>LIFFテスト</h1>
+  <button id="login">LINEでログイン</button>
+  <pre id="out"></pre>
+  <script>
+    const liffId = "YOUR_LIFF_ID";
+    async function init() {
+      await liff.init({ liffId });
+      if (!liff.isLoggedIn()) {
+        document.querySelector('#login').onclick = () => liff.login();
+      } else {
+        const profile = await liff.getProfile();
+        document.querySelector('#out').textContent =
+          `こんにちは、${profile.displayName} さん`;
+        document.querySelector('#login').style.display = 'none';
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
